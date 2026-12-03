@@ -8,9 +8,9 @@ namespace TROM.Sketches;
 
 internal class SketchResolver_HouseCorner_R1 : SketchResolver
 {
-    public static readonly int x = 11;
+    private static readonly int x = 11;
 
-    public static readonly int z = 11;
+    private static readonly int z = 11;
 
     public static readonly List<CellRect> roofList =
     [
@@ -30,6 +30,11 @@ internal class SketchResolver_HouseCorner_R1 : SketchResolver
 
     protected override void ResolveInt(SketchResolveParams parms)
     {
+        if (parms.rect == null)
+        {
+            return;
+        }
+
         parms.rect = new CellRect(parms.rect.Value.minX, parms.rect.Value.minZ, x, z);
         var stuff = Filters.RandStone();
         var width = parms.rect.Value.Width;

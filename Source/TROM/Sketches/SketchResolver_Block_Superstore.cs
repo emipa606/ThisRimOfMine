@@ -421,7 +421,7 @@ internal class SketchResolver_Block_Superstore : SketchResolver
         TROMSketchResolverDefOf.PlaceDamage.Resolve(parms);
         return;
 
-        bool[,] GenerateArray(bool[,] a)
+        void GenerateArray(bool[,] a)
         {
             a = ShapeGenerator.xLine(a, new IntVec2(0, 37), 38);
             a = ShapeGenerator.zLine(a, new IntVec2(0, 18), 20);
@@ -459,7 +459,6 @@ internal class SketchResolver_Block_Superstore : SketchResolver
             array[32, 29] = false;
             array[34, 33] = false;
             array[35, 25] = false;
-            return a;
         }
     }
 }

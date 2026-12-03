@@ -78,17 +78,18 @@ internal class GenStep_TROM_Blocks : GenStep
 
         IntVec2 RandomSpecialBlock()
         {
-            var returnRandom = false;
-            var intVec3 = new IntVec2(Rand.Range(1, 6), Rand.Range(1, 6));
-            foreach (var item in noSpecial)
+            while (true)
             {
-                if (item == intVec3)
-                {
-                    returnRandom = true;
-                }
-            }
+                var vec2 = new IntVec2(Rand.Range(1, 6), Rand.Range(1, 6));
+                var returnRandom = noSpecial.Any(item => item == vec2);
 
-            return returnRandom ? RandomSpecialBlock() : intVec3;
+                if (returnRandom)
+                {
+                    continue;
+                }
+
+                return vec2;
+            }
         }
     }
 
@@ -106,8 +107,6 @@ internal class GenStep_TROM_Blocks : GenStep
                 GenerateBlockGasStation(map, parms, cx, cz);
                 break;
             case blockType.Start:
-                GenerateBlockResidential(map, parms, cx, cz);
-                break;
             case blockType.Residential:
                 GenerateBlockResidential(map, parms, cx, cz);
                 break;

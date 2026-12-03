@@ -6,9 +6,9 @@ namespace TROM.Sketches;
 
 internal class SketchResolver_HouseEdge_R7_Parking : SketchResolver
 {
-    public static readonly int x = 7;
+    private static readonly int x = 7;
 
-    public static readonly int z = 7;
+    private static readonly int z = 7;
 
     protected override bool CanResolveInt(SketchResolveParams parms)
     {

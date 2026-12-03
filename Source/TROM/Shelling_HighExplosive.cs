@@ -19,20 +19,20 @@ public class Shelling_HighExplosive : Bombardment
     private static readonly Material ProjectileMaterial =
         MaterialPool.MatFrom("Things/Projectile/Bullet_Big", ShaderDatabase.Transparent, Color.white);
 
-    public new static readonly SimpleCurve DistanceChanceFactor =
+    private new static readonly SimpleCurve DistanceChanceFactor =
     [
         new CurvePoint(0f, 1f),
         new CurvePoint(1f, 0.1f)
     ];
 
-    public new int bombIntervalTicks = 18;
+    private new int bombIntervalTicks = 18;
 
     private bool done;
 
     public new int explosionCount = 20;
 
-    public new FloatRange explosionRadiusRange = new(3f, 6f);
-    public new float impactAreaRadius = 15f;
+    private new FloatRange explosionRadiusRange = new(3f, 6f);
+    private new float impactAreaRadius = 15f;
 
     private IntVec3 nextExplosionCell = IntVec3.Invalid;
 
@@ -40,13 +40,13 @@ public class Shelling_HighExplosive : Bombardment
 
     private List<BombardmentProjectile> projectiles = [];
 
-    public new int randomFireRadius = 25;
+    private new int randomFireRadius = 25;
 
     private int ticksToNextEffect;
 
-    public new int warmupTicks = 60;
+    private new int warmupTicks = 60;
 
-    protected new int TicksLeft => duration - TicksPassed;
+    private new int TicksLeft => duration - TicksPassed;
 
     public override void SpawnSetup(Map map, bool respawningAfterReload)
     {
@@ -123,12 +123,10 @@ public class Shelling_HighExplosive : Bombardment
     private void TryDoExplosion(BombardmentProjectile proj)
     {
         var list = Map.listerThings.ThingsInGroup(ThingRequestGroup.Facility);
-        foreach (var thingFound in list)
+        if (list.Any(thingFound =>
+                thingFound.TryGetComp<CompProjectileInterceptor>().CheckBombardmentIntercept(this, proj)))
         {
-            if (thingFound.TryGetComp<CompProjectileInterceptor>().CheckBombardmentIntercept(this, proj))
-            {
-                return;
-            }
+            return;
         }
 
         var randomInRange = explosionRadiusRange.RandomInRange;
@@ -161,12 +159,9 @@ public class Shelling_HighExplosive : Bombardment
             where x.InBounds(Map)
             select x).RandomElementByWeight(x => DistanceChanceFactor.Evaluate(x.DistanceTo(Position)));
         var list = Map.listerThings.ThingsInGroup(ThingRequestGroup.Facility);
-        foreach (var thing in list)
+        if (list.Any(thing => !thing.TryGetComp<CompProjectileInterceptor>().BombardmentCanStartFireAt(this, intVec)))
         {
-            if (!thing.TryGetComp<CompProjectileInterceptor>().BombardmentCanStartFireAt(this, intVec))
-            {
-                return;
-            }
+            return;
         }
 
         FireUtility.TryStartFireIn(intVec, Map, Rand.Range(0.1f, 0.925f), null);
@@ -180,7 +175,7 @@ public class Shelling_HighExplosive : Bombardment
             DistanceChanceFactor.Evaluate(x.DistanceTo(Position) / impactAreaRadius));
     }
 
-    private void TryDestroyRoof(Map map, IntVec3 pos)
+    private static void TryDestroyRoof(Map map, IntVec3 pos)
     {
         for (var i = -1; i < 2; i++)
         {
@@ -216,9 +211,6 @@ public class Shelling_HighExplosive : Bombardment
             GetNextExplosionCell();
         }
 
-        if (projectiles == null)
-        {
-            projectiles = [];
-        }
+        projectiles ??= [];
     }
 }

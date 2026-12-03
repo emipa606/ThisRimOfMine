@@ -6,17 +6,17 @@ namespace TROM;
 
 public class GameCondition_ShellingNearby : GameCondition
 {
-    private static readonly IntRange TicksBetweenStrikes = new IntRange(300, 900);
+    private static readonly IntRange TicksBetweenStrikes = new(300, 900);
 
-    private static readonly IntRange TicksBetweenAmbience = new IntRange(120, 600);
+    private static readonly IntRange TicksBetweenAmbience = new(120, 600);
 
-    public bool ambientSound;
+    private bool ambientSound;
 
     public IntVec2 centerLocation = IntVec2.Invalid;
 
-    public IntRange initialStrikeDelay = new IntRange(300, 600);
+    private IntRange initialStrikeDelay = new(300, 600);
 
-    public int nextAmbientTicks = 30;
+    private int nextAmbientTicks = 30;
 
     private int nextStrikeTicks;
 

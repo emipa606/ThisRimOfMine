@@ -8,21 +8,20 @@ namespace TROM.Sketches;
 
 internal class SketchResolver_Block_GasStation : SketchResolver
 {
-    private IntVec3 b;
-
     private CellRect CRNE;
 
     private CellRect CRNW;
 
     private CellRect CRSE;
 
-    private CellRect crTmp;
-
     private CellRect GS;
 
-    private Map map;
-
     private List<CellRect> RLT = [];
+    private IntVec3 b;
+
+    private CellRect crTmp;
+
+    private Map map;
 
     private List<CellRect> roofList = [];
 
@@ -437,20 +436,20 @@ internal class SketchResolver_Block_GasStation : SketchResolver
         parms2.sketch = new Sketch();
         parms2.rect = new CellRect(0, 0, 0, 0);
         var num = Rand.Range(0, 100);
-        if (num <= 20)
+        switch (num)
         {
-            RLT = SketchResolver_HouseCorner_R1.roofList;
-            TROMSketchResolverDefOf.HouseCorner_R1.Resolve(parms2);
-        }
-        else if (num <= 50)
-        {
-            RLT = SketchResolver_HouseCorner_R2.roofList;
-            TROMSketchResolverDefOf.HouseCorner_R2.Resolve(parms2);
-        }
-        else
-        {
-            RLT = SketchResolver_HouseCorner_RG.roofList;
-            TROMSketchResolverDefOf.HouseCorner_RG.Resolve(parms2);
+            case <= 20:
+                RLT = SketchResolver_HouseCorner_R1.roofList;
+                TROMSketchResolverDefOf.HouseCorner_R1.Resolve(parms2);
+                break;
+            case <= 50:
+                RLT = SketchResolver_HouseCorner_R2.roofList;
+                TROMSketchResolverDefOf.HouseCorner_R2.Resolve(parms2);
+                break;
+            default:
+                RLT = SketchResolver_HouseCorner_RG.roofList;
+                TROMSketchResolverDefOf.HouseCorner_RG.Resolve(parms2);
+                break;
         }
 
         parms2.sketch.Rotate(Rot4.West);
@@ -468,20 +467,20 @@ internal class SketchResolver_Block_GasStation : SketchResolver
         parms3.sketch = new Sketch();
         parms3.rect = new CellRect(0, 0, 0, 0);
         var num2 = Rand.Range(0, 100);
-        if (num2 <= 20)
+        switch (num2)
         {
-            RLT = SketchResolver_HouseCorner_R1.roofList;
-            TROMSketchResolverDefOf.HouseCorner_R1.Resolve(parms3);
-        }
-        else if (num2 <= 50)
-        {
-            RLT = SketchResolver_HouseCorner_R2.roofList;
-            TROMSketchResolverDefOf.HouseCorner_R2.Resolve(parms3);
-        }
-        else
-        {
-            RLT = SketchResolver_HouseCorner_RG.roofList;
-            TROMSketchResolverDefOf.HouseCorner_RG.Resolve(parms3);
+            case <= 20:
+                RLT = SketchResolver_HouseCorner_R1.roofList;
+                TROMSketchResolverDefOf.HouseCorner_R1.Resolve(parms3);
+                break;
+            case <= 50:
+                RLT = SketchResolver_HouseCorner_R2.roofList;
+                TROMSketchResolverDefOf.HouseCorner_R2.Resolve(parms3);
+                break;
+            default:
+                RLT = SketchResolver_HouseCorner_RG.roofList;
+                TROMSketchResolverDefOf.HouseCorner_RG.Resolve(parms3);
+                break;
         }
 
         parms3.sketch.Rotate(Rot4.East);
@@ -499,20 +498,20 @@ internal class SketchResolver_Block_GasStation : SketchResolver
         parms4.sketch = new Sketch();
         parms4.rect = new CellRect(0, 0, 0, 0);
         var num3 = Rand.Range(0, 100);
-        if (num3 <= 20)
+        switch (num3)
         {
-            RLT = SketchResolver_HouseCorner_R1.roofList;
-            TROMSketchResolverDefOf.HouseCorner_R1.Resolve(parms4);
-        }
-        else if (num3 <= 50)
-        {
-            RLT = SketchResolver_HouseCorner_R2.roofList;
-            TROMSketchResolverDefOf.HouseCorner_R2.Resolve(parms4);
-        }
-        else
-        {
-            RLT = SketchResolver_HouseCorner_RG.roofList;
-            TROMSketchResolverDefOf.HouseCorner_RG.Resolve(parms4);
+            case <= 20:
+                RLT = SketchResolver_HouseCorner_R1.roofList;
+                TROMSketchResolverDefOf.HouseCorner_R1.Resolve(parms4);
+                break;
+            case <= 50:
+                RLT = SketchResolver_HouseCorner_R2.roofList;
+                TROMSketchResolverDefOf.HouseCorner_R2.Resolve(parms4);
+                break;
+            default:
+                RLT = SketchResolver_HouseCorner_RG.roofList;
+                TROMSketchResolverDefOf.HouseCorner_RG.Resolve(parms4);
+                break;
         }
 
         parms4.sketch.Rotate(Rot4.South);
@@ -730,7 +729,7 @@ internal class SketchResolver_Block_GasStation : SketchResolver
         }
     }
 
-    private SketchResolverDef ChooseHouseEdgeType(int width)
+    private static SketchResolverDef ChooseHouseEdgeType(int width)
     {
         return width switch
         {
@@ -741,7 +740,7 @@ internal class SketchResolver_Block_GasStation : SketchResolver
         };
     }
 
-    private List<CellRect> GetRoofList(SketchResolverDef sr, SketchResolveParams rp = default)
+    private static List<CellRect> GetRoofList(SketchResolverDef sr, SketchResolveParams rp = default)
     {
         if (sr == TROMSketchResolverDefOf.HouseEdge_R5_Laundrette)
         {

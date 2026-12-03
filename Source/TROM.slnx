@@ -3,4 +3,53 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="TROM/TROM.csproj" />
+  <Folder Name="/.github/">
+    <File Path="../.github/copilot-instructions.md" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/PawnKinds/">
+    <File Path="../1.7/Defs/PawnKinds/PawnKinds_Civilian.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Storyteller/">
+    <File Path="../1.7/Defs/Storyteller/Incidents_Map_Threats.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/WorldGeneration/">
+    <File Path="../1.7/Defs/WorldGeneration/TROM_WorldGenerator.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/TerrainDefs/">
+    <File Path="../1.7/Defs/TerrainDefs/Terrain_Street.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Buildings/">
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Buildings_Crates_Active.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/MapGeneration/">
+    <File Path="../1.7/Defs/MapGeneration/TROMPlayerMapGenerator.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SketchResolverDefs/">
+    <File Path="../1.7/Defs/SketchResolverDefs/SketchResolvers.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Misc/">
+    <File Path="../1.7/Defs/ThingDefs_Misc/Ethereal_Shelling.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Text.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/AncientBuildingPatch.xml" />
+    <File Path="../1.7/Patches/CivilanApparelTagPatch.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/BiomeDefs/">
+    <File Path="../1.7/Defs/BiomeDefs/Biomes_TROM.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/World_Sustainers_Ambiences.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/GameConditionDefs/">
+    <File Path="../1.7/Defs/GameConditionDefs/GameConditions_Shelling.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Scenarios/">
+    <File Path="../1.7/Defs/Scenarios/Scenarios_TROM.xml" />
+  </Folder>
 </Solution>

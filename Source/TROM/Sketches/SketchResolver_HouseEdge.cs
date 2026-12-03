@@ -14,6 +14,11 @@ internal class SketchResolver_HouseEdge : SketchResolver
 
     protected override void ResolveInt(SketchResolveParams parms)
     {
+        if (parms.rect == null)
+        {
+            return;
+        }
+
         parms.rect = new CellRect(parms.rect.Value.minX, parms.rect.Value.minZ, parms.rect.Value.Width,
             parms.rect.Value.Height);
         var thingDef = Filters.RandStone();
@@ -65,7 +70,8 @@ internal class SketchResolver_HouseEdge : SketchResolver
         sketch.AddThing(ThingDefOf.Door, new IntVec3(num, 0, 0), Rot4.North);
         if (Rand.Bool)
         {
-            sketch.AddThing(ThingDefOf.AncientBed, new IntVec3(Rand.Range(1, width - 2), 0, height - 3), Rot4.North);
+            sketch.AddThing(ThingDefOf.AncientBed, new IntVec3(Rand.Range(1, width - 2), 0, height - 3),
+                Rot4.North);
         }
 
         TROMSketchResolverDefOf.PlaceDamage.Resolve(parms2);

@@ -5,9 +5,9 @@ using Verse;
 namespace TROM;
 
 [HarmonyPatch(typeof(GenGrid), "InNoBuildEdgeArea")]
-internal class GenGrid_InNoBuildEdgeArea
+internal static class GenGrid_InNoBuildEdgeArea
 {
-    private static void Postfix(Map map, ref bool __result)
+    public static void Postfix(Map map, ref bool __result)
     {
         try
         {

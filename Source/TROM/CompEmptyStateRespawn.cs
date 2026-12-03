@@ -7,7 +7,7 @@ internal class CompEmptyStateRespawn : ThingComp
 {
     private CompProperties_EmptyStateRespawn Props => (CompProperties_EmptyStateRespawn)props;
 
-    public bool ParentIsEmpty
+    private bool ParentIsEmpty
     {
         get
         {
@@ -41,7 +41,7 @@ internal class CompEmptyStateRespawn : ThingComp
         }
     }
 
-    private Building GetBuilding(ThingWithComps thing)
+    private static Building GetBuilding(ThingWithComps thing)
     {
         if (thing.def == TROMThingDefOf.CrateATM)
         {
@@ -86,7 +86,7 @@ internal class CompEmptyStateRespawn : ThingComp
         return building5;
     }
 
-    private ThingDef GetFilth(ThingWithComps thing)
+    private static ThingDef GetFilth(ThingWithComps thing)
     {
         return thing.def == TROMThingDefOf.CrateBarrel ? ThingDefOf.Filth_Fuel : null;
     }

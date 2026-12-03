@@ -16,13 +16,14 @@ internal class SketchResolver_Courtyard : SketchResolver
         var num = Rand.Range(0, 100);
         if (custom)
         {
-            if (num <= 50)
+            switch (num)
             {
-                TROMSketchResolverDefOf.CourtyardGarage.Resolve(parms);
-            }
-            else if (num <= 70)
-            {
-                TROMSketchResolverDefOf.CourtyardGarden.Resolve(parms);
+                case <= 50:
+                    TROMSketchResolverDefOf.CourtyardGarage.Resolve(parms);
+                    break;
+                case <= 70:
+                    TROMSketchResolverDefOf.CourtyardGarden.Resolve(parms);
+                    break;
             }
         }
         else if (num <= 20)

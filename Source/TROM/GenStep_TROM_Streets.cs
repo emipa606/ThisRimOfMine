@@ -11,11 +11,11 @@ internal class GenStep_TROM_Streets : GenStep
     public override void Generate(Map map, GenStepParams parms)
     {
         map.GetComponent<TROMData>();
-        GenerateStreets(map, parms);
-        GenerateIntersections(map, parms);
+        GenerateStreets(map);
+        GenerateIntersections(map);
     }
 
-    public void GenerateStreets(Map map, GenStepParams parms)
+    private static void GenerateStreets(Map map)
     {
         for (var i = -32; i <= map.Size.x; i += 46)
         {
@@ -42,7 +42,7 @@ internal class GenStep_TROM_Streets : GenStep
         }
     }
 
-    public void GenerateIntersections(Map map, GenStepParams parms)
+    private static void GenerateIntersections(Map map)
     {
         for (var i = 6; i <= map.Size.x; i += 46)
         {

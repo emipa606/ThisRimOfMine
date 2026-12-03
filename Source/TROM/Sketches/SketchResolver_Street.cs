@@ -105,14 +105,14 @@ internal class SketchResolver_Street : SketchResolver
                 {
                     for (var num3 = 0; num3 < z; num3++)
                     {
-                        if (num3 == 3 && Rand.Range(0, 100) > 92)
+                        switch (num3)
                         {
-                            sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num2, 0, num3), Rot4.East);
-                        }
-
-                        if (num3 == 4 && Rand.Range(0, 100) > 92)
-                        {
-                            sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num2, 0, num3), Rot4.West);
+                            case 3 when Rand.Range(0, 100) > 92:
+                                sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num2, 0, num3), Rot4.East);
+                                break;
+                            case 4 when Rand.Range(0, 100) > 92:
+                                sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num2, 0, num3), Rot4.West);
+                                break;
                         }
                     }
                 }
@@ -124,14 +124,14 @@ internal class SketchResolver_Street : SketchResolver
                     {
                         parms.rect = new CellRect(Rand.Range(1, 5), 0, 0, 0);
                         parms.SetCustom("direction", Rot4.East);
-                        TROMSketchResolverDefOf.Street_Barricade.Resolve(parms);
                     }
                     else
                     {
                         parms.rect = new CellRect(Rand.Range(26, 31), 0, 0, 0);
                         parms.SetCustom("direction", Rot4.West);
-                        TROMSketchResolverDefOf.Street_Barricade.Resolve(parms);
                     }
+
+                    TROMSketchResolverDefOf.Street_Barricade.Resolve(parms);
                 }
             }
             else
@@ -218,14 +218,14 @@ internal class SketchResolver_Street : SketchResolver
                 {
                     for (var num11 = 0; num11 < z; num11++)
                     {
-                        if (num10 == 3 && (num11 > 1 || num11 < z - 2) && Rand.Range(0, 100) > 95)
+                        switch (num10)
                         {
-                            sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num10, 0, num11), Rot4.South);
-                        }
-
-                        if (num10 == 4 && (num11 > 2 || num11 < z - 1) && Rand.Range(0, 100) > 95)
-                        {
-                            sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num10, 0, num11), Rot4.North);
+                            case 3 when (num11 > 1 || num11 < z - 2) && Rand.Range(0, 100) > 95:
+                                sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num10, 0, num11), Rot4.South);
+                                break;
+                            case 4 when (num11 > 2 || num11 < z - 1) && Rand.Range(0, 100) > 95:
+                                sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(num10, 0, num11), Rot4.North);
+                                break;
                         }
                     }
                 }
@@ -237,14 +237,14 @@ internal class SketchResolver_Street : SketchResolver
                     {
                         parms.rect = new CellRect(0, Rand.Range(26, 31), 0, 0);
                         parms.SetCustom("direction", Rot4.South);
-                        TROMSketchResolverDefOf.Street_Barricade.Resolve(parms);
                     }
                     else
                     {
                         parms.rect = new CellRect(0, Rand.Range(1, 5), 0, 0);
                         parms.SetCustom("direction", Rot4.North);
-                        TROMSketchResolverDefOf.Street_Barricade.Resolve(parms);
                     }
+
+                    TROMSketchResolverDefOf.Street_Barricade.Resolve(parms);
                 }
             }
         }

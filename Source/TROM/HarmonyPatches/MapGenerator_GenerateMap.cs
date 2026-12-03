@@ -7,9 +7,9 @@ using Verse;
 namespace TROM.HarmonyPatches;
 
 [HarmonyPatch(typeof(MapGenerator), "GenerateMap")]
-internal class MapGenerator_GenerateMap
+internal static class MapGenerator_GenerateMap
 {
-    private static bool Prefix(MapParent parent, ref MapGeneratorDef mapGenerator)
+    public static bool Prefix(MapParent parent, ref MapGeneratorDef mapGenerator)
     {
         try
         {
@@ -27,7 +27,7 @@ internal class MapGenerator_GenerateMap
         }
     }
 
-    private static void Postfix(MapParent parent, ref Map __result)
+    public static void Postfix(MapParent parent, ref Map __result)
     {
         try
         {

@@ -20,34 +20,35 @@ internal class SketchResolver_PlaceLoot : SketchResolver
         float obj = parms.TryGetCustom("chance", out obj) ? obj : 0.1f;
         float scaling = parms.TryGetCustom("scaling", out scaling) ? scaling : 1f;
         var custom = parms.GetCustom<Loot.lootType>("lootType");
-        var value = parms.rect.Value;
-        var list2 = new List<SketchThing>();
-        var list3 = new List<IntVec3>();
-        foreach (var item in parms.sketch.Things.ToList())
+        if (parms.rect != null)
         {
-            if (value.Contains(item.pos) && list.Contains(item.def))
+            var value = parms.rect.Value;
+            var list2 = new List<SketchThing>();
+            var list3 = new List<IntVec3>();
+            foreach (var item in parms.sketch.Things.Where(item => value.Contains(item.pos) && list.Contains(item.def))
+                         .ToList())
             {
                 list2.Add(item);
             }
-        }
 
-        foreach (var item2 in list2)
-        {
-            for (var i = 0; i < item2.OccupiedRect.Cells.Count(); i++)
+            foreach (var cells in list2.Select(item => item.OccupiedRect.Cells))
             {
-                list3.Add(item2.OccupiedRect.Cells.ElementAt(i));
-            }
-        }
-
-        foreach (var item3 in list3)
-        {
-            if (!(Rand.Range(0f, 1f) <= obj))
-            {
-                continue;
+                for (var i = 0; i < cells.Count(); i++)
+                {
+                    list3.Add(cells.ElementAt(i));
+                }
             }
 
-            var thingDef = Loot.Generate(custom);
-            sketch.AddThing(thingDef, item3, Rot4.North, null, calculateStackCount(custom, thingDef));
+            foreach (var item3 in list3)
+            {
+                if (!(Rand.Range(0f, 1f) <= obj))
+                {
+                    continue;
+                }
+
+                var thingDef = Loot.Generate(custom);
+                sketch.AddThing(thingDef, item3, Rot4.North, null, calculateStackCount(custom, thingDef));
+            }
         }
 
         parms.sketch.MergeAt(sketch, new IntVec3(0, 0, 0));

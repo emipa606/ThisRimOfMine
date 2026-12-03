@@ -16,7 +16,7 @@ internal class WorldGenStep_TROM_City : WorldGenStep
         GenerateCityCentral();
     }
 
-    public int FindCityCentralTiles()
+    private int FindCityCentralTiles()
     {
         for (var i = 0; i < 500; i++)
         {
@@ -51,25 +51,13 @@ internal class WorldGenStep_TROM_City : WorldGenStep
         return 0;
     }
 
-    public bool IsValidTileForNewCity(int tile)
+    private bool IsValidTileForNewCity(int tile)
     {
-        if (cities.Count == 0)
-        {
-            return true;
-        }
-
-        foreach (var secondTile in cities)
-        {
-            if (Find.WorldGrid.ApproxDistanceInTiles(tile, secondTile) < 10f)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return cities.Count == 0 ||
+               cities.All(secondTile => Find.WorldGrid.ApproxDistanceInTiles(tile, secondTile) >= 10f);
     }
 
-    public void GenerateCityCentral()
+    private void GenerateCityCentral()
     {
         var tiles = Find.WorldGrid.Tiles.ToArray();
         var num = (int)(1000f * Find.World.info.planetCoverage);
@@ -107,7 +95,7 @@ internal class WorldGenStep_TROM_City : WorldGenStep
         }
     }
 
-    public void GenerateCityArea(int tile)
+    private static void GenerateCityArea(int tile)
     {
         var list = new List<PlanetTile>();
         Find.WorldGrid.GetTileNeighbors(tile, list);

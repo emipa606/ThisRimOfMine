@@ -87,18 +87,13 @@ public class SketchResolver_FloorFillSpecific : SketchResolver
             }
 
             tmpVisited.Clear();
+            foreach (var item2 in outerRect.Where(item2 => !tmpWalls.Contains(item2)))
             {
-                foreach (var item2 in outerRect)
-                {
-                    if (!tmpWalls.Contains(item2))
-                    {
-                        FloorFillRoom(item2, tmpWalls, tmpVisited, parms.sketch, terrainDef, terrainDef, outerRect,
-                            parms.singleFloorType ?? false);
-                    }
-                }
-
-                return;
+                FloorFillRoom(item2, tmpWalls, tmpVisited, parms.sketch, terrainDef, terrainDef, outerRect,
+                    parms.singleFloorType ?? false);
             }
+
+            return;
         }
 
         var array = AbstractShapeGenerator.Generate(outerRect.Width, outerRect.Height, true, true);
@@ -117,7 +112,7 @@ public class SketchResolver_FloorFillSpecific : SketchResolver
         return true;
     }
 
-    private void FloorFillRoom(IntVec3 c, HashSet<IntVec3> walls, HashSet<IntVec3> visited, Sketch sketch,
+    private static void FloorFillRoom(IntVec3 c, HashSet<IntVec3> walls, HashSet<IntVec3> visited, Sketch sketch,
         TerrainDef def1, TerrainDef def2, CellRect outerRect, bool singleFloorType)
     {
         if (visited.Contains(c))
@@ -174,12 +169,9 @@ public class SketchResolver_FloorFillSpecific : SketchResolver
             tmpStack.Push(new Pair<int, int>(first, second + 1));
         }
 
-        foreach (var intVec3 in tmpCells)
+        if (tmpCells.Any(intVec3 => outerRect.IsOnEdge(intVec3)))
         {
-            if (outerRect.IsOnEdge(intVec3))
-            {
-                return;
-            }
+            return;
         }
 
         var cellRect = CellRect.FromLimits(num, num3, num2, num4);

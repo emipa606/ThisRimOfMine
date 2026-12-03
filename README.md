@@ -1,14 +1,14 @@
 # [ThisRimOfMine (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2998095518)
 
-![Image](https://i.imgur.com/buuPQel.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of Asterions mod https://steamcommunity.com/sharedfiles/filedetails/?id=2586396923
 
 - Storages will now spawn with no items allowed in cities
 
-![Image](https://i.imgur.com/pufA0kM.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.imgur.com/Z4GOv8H.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
 ALPHA VERSION - USE WITH CAUTION
 As my hardware is utter dogshit and i spend more time loading and crasing than actually coding and testing stuff, i regret to inform you that active development is paused until i can aford a proper PC. However, i do plan on returning to the project.
@@ -51,13 +51,13 @@ TODO:
 - general rebalancing
 - thematic quests and events
 
-![Image](https://i.imgur.com/PwoNOj4.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
 -  See if the the error persists if you just have this mod and its requirements active.
 -  If not, try adding your other mods until it happens again.
--  Post your error-log using [HugsLib](https://steamcommunity.com/workshop/filedetails/?id=818773962) or the standalone [Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) and command Ctrl+F12
+-  Always post your log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404)
 -  For best support, please use the Discord-channel for error-reporting.
 -  Do not report errors by making a discussion-thread, I get no notification of that.
 -  If you have the solution for a problem, please post it to the GitHub repository.
@@ -65,4 +65,4 @@ TODO:
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/ThisRimOfMine?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2998095518) | tags:  apocalypse,  war
+[![Image](https://img.shields.io/github/v/release/emipa606/ThisRimOfMine?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2998095518) | apocalypse, war

@@ -8,9 +8,9 @@ namespace TROM.Sketches;
 
 internal class SketchResolver_HouseCorner_RG : SketchResolver
 {
-    public static readonly int x = 11;
+    private static readonly int x = 11;
 
-    public static readonly int z = 7;
+    private static readonly int z = 7;
 
     public static readonly List<CellRect> roofList = [new(0, 0, 11, 7)];
 
@@ -25,6 +25,11 @@ internal class SketchResolver_HouseCorner_RG : SketchResolver
     {
         switche = false;
         var stuff = Filters.RandStone();
+        if (parms.rect == null)
+        {
+            return;
+        }
+
         parms.rect = !switche
             ? new CellRect(parms.rect.Value.minX, parms.rect.Value.minZ, x, z)
             : new CellRect(parms.rect.Value.minX, parms.rect.Value.minZ, z, x);
@@ -40,7 +45,6 @@ internal class SketchResolver_HouseCorner_RG : SketchResolver
             array[5, 2] = true;
             array[5, 3] = true;
             array[5, 4] = true;
-            array[5, 5] = true;
         }
         else
         {
@@ -49,8 +53,9 @@ internal class SketchResolver_HouseCorner_RG : SketchResolver
             array[2, 5] = true;
             array[3, 5] = true;
             array[4, 5] = true;
-            array[5, 5] = true;
         }
+
+        array[5, 5] = true;
 
         if (!switche)
         {

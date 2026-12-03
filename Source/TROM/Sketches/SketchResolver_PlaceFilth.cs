@@ -48,7 +48,7 @@ internal class SketchResolver_PlaceFilth : SketchResolver
             }
             else if (item2.def == ThingDefOf.AncientRustedCar || item2.def == TROMThingDefOf.AncientRustedTruck)
             {
-                var intVec = item2.OccupiedRect.ToList().RandomElement();
+                var intVec = item2.OccupiedRect.RandomElement();
                 sketch.AddThing(TROMThingDefOf.SlagRubble,
                     new IntVec3(Rand.Element(intVec.x + 1, intVec.x - 1), 0, Rand.Element(intVec.z + 1, intVec.z - 1)),
                     Rot4.Random);

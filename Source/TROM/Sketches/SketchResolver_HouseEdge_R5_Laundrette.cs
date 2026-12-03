@@ -8,9 +8,9 @@ namespace TROM.Sketches;
 
 internal class SketchResolver_HouseEdge_R5_Laundrette : SketchResolver
 {
-    public static readonly int x = 5;
+    private static readonly int x = 5;
 
-    public static readonly int z = 9;
+    private static readonly int z = 9;
 
     public static readonly List<CellRect> roofList = [new(0, 0, 5, 9)];
 
@@ -31,6 +31,11 @@ internal class SketchResolver_HouseEdge_R5_Laundrette : SketchResolver
 
     protected override void ResolveInt(SketchResolveParams parms)
     {
+        if (parms.rect == null)
+        {
+            return;
+        }
+
         parms.rect = new CellRect(parms.rect.Value.minX, parms.rect.Value.minZ, x, z);
         map = parms.GetCustom<Map>("map");
         b = parms.GetCustom<IntVec3>("b");
@@ -114,7 +119,6 @@ internal class SketchResolver_HouseEdge_R5_Laundrette : SketchResolver
             sketch.AddThing(TROMThingDefOf.AncientKitchenSink, new IntVec3(3, 0, 7), Rot4.North);
         }
 
-        //Log.Warning(rotB.ToString());
         for (var l = 0; l < 5; l++)
         {
             if (Rand.Bool)

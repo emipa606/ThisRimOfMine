@@ -59,9 +59,9 @@ internal class SketchResolver_CourtyardGarage : SketchResolver
 
         if (generate)
         {
+            array[intVec.x, intVec.z] = false;
             if (num < num2)
             {
-                array[intVec.x, intVec.z] = false;
                 for (var k = 0; k < num3; k++)
                 {
                     for (var l = 0; l < num4; l++)
@@ -87,7 +87,6 @@ internal class SketchResolver_CourtyardGarage : SketchResolver
             }
             else
             {
-                array[intVec.x, intVec.z] = false;
                 for (var m = 0; m < num3; m++)
                 {
                     for (var n = 0; n < num4; n++)

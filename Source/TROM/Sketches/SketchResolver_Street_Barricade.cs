@@ -36,7 +36,10 @@ internal class SketchResolver_Street_Barricade : SketchResolver
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(Rand.Range(5, 7), 0, 2), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(Rand.Range(0, 2), 0, 0), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(Rand.Range(4, 6), 0, 0), Rot4.North);
-            parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            if (parms.rect != null)
+            {
+                parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            }
         }
         else if (parms.GetCustom<Rot4>("direction") == Rot4.South)
         {
@@ -60,7 +63,10 @@ internal class SketchResolver_Street_Barricade : SketchResolver
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(Rand.Range(4, 6), 0, 4), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(Rand.Range(2, 4), 0, 6), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(Rand.Range(5, 7), 0, 6), Rot4.North);
-            parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            if (parms.rect != null)
+            {
+                parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            }
         }
         else if (parms.GetCustom<Rot4>("direction") == Rot4.East)
         {
@@ -84,7 +90,10 @@ internal class SketchResolver_Street_Barricade : SketchResolver
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(0, 0, Rand.Range(4, 6)), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(2, 0, Rand.Range(2, 4)), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(2, 0, Rand.Range(5, 7)), Rot4.North);
-            parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            if (parms.rect != null)
+            {
+                parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            }
         }
         else if (parms.GetCustom<Rot4>("direction") == Rot4.West)
         {
@@ -108,7 +117,10 @@ internal class SketchResolver_Street_Barricade : SketchResolver
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(5, 0, Rand.Range(4, 6)), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(3, 0, Rand.Range(2, 4)), Rot4.North);
             sketch.AddThing(ThingDefOf.AncientTankTrap, new IntVec3(3, 0, Rand.Range(5, 7)), Rot4.North);
-            parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            if (parms.rect != null)
+            {
+                parms.sketch.MergeAt(sketch, new IntVec3(parms.rect.Value.minX, 0, parms.rect.Value.minZ));
+            }
         }
     }
 }

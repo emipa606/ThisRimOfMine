@@ -78,23 +78,22 @@ internal class SketchResolver_Intersection : SketchResolver
             parms.rect = new CellRect(0, 0, x, z);
             if (num > 30)
             {
-                if (num is > 30 and <= 70)
+                switch (num)
                 {
-                    sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(Rand.Range(2, 6), 0, Rand.Range(2, 6)),
-                        Rot4.Random);
-                    parms.sketch.MergeAt(sketch, default);
-                }
-                else if (num is > 70 and <= 90)
-                {
-                    TROMSketchResolverDefOf.Intersection_BarbedWire.Resolve(parms);
-                }
-                else if (num is > 90 and <= 96)
-                {
-                    TROMSketchResolverDefOf.Intersection_Artillery.Resolve(parms);
-                }
-                else if (num is > 96 and <= 100)
-                {
-                    TROMSketchResolverDefOf.Intersection_Checkpoint.Resolve(parms);
+                    case > 30 and <= 70:
+                        sketch.AddThing(ThingDefOf.AncientRustedCar, new IntVec3(Rand.Range(2, 6), 0, Rand.Range(2, 6)),
+                            Rot4.Random);
+                        parms.sketch.MergeAt(sketch, default);
+                        break;
+                    case > 70 and <= 90:
+                        TROMSketchResolverDefOf.Intersection_BarbedWire.Resolve(parms);
+                        break;
+                    case > 90 and <= 96:
+                        TROMSketchResolverDefOf.Intersection_Artillery.Resolve(parms);
+                        break;
+                    case > 96 and <= 100:
+                        TROMSketchResolverDefOf.Intersection_Checkpoint.Resolve(parms);
+                        break;
                 }
             }
         }
